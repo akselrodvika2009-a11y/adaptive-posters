@@ -16,10 +16,9 @@
 ├── index.html
 ├── styles.css
 ├── README.md
-└── posters/
-    ├── iphone.jpg
-    ├── ipad.jpg
-    └── macbook.jpg
+├── iphone.jpg
+├── ipad.jpg
+└── macbook.jpg
 ```
 
 ## Просмотр
