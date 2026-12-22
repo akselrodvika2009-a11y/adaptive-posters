@@ -23,11 +23,11 @@
       <div class="poster-frame">
         <picture id="poster-picture">
           <!-- iPhone first (mobile) -->
-          <source media="(max-width: 480px)" srcset="posters/iphone.jpg" type="image/jpeg">
+          <source media="(max-width: 480px)" srcset="iphone.jpg" type="image/jpeg">
           <!-- iPad -->
-          <source media="(max-width: 1024px)" srcset="posters/ipad.jpg" type="image/jpeg">
+          <source media="(max-width: 1024px)" srcset="ipad.jpg" type="image/jpeg">
           <!-- Desktop / MacBook -->
-          <img src="posters/macbook.jpg" alt="Постер Синхронизация — адаптивная версия" id="poster-img" width="1200" height="3415">
+          <img src="macbook.jpg" alt="Постер Синхронизация — адаптивная версия" id="poster-img" width="1200" height="3415">
         </picture>
       </div>
       <p class="hint">Постер автоматически подстраивается под ширину экрана. Можно переключить вручную кнопками выше.</p>
@@ -56,9 +56,9 @@
     const img = document.getElementById('poster-img');
 
     const sources = {
-      iphone: 'posters/iphone.jpg',
-      ipad: 'posters/ipad.jpg',
-      macbook: 'posters/macbook.jpg'
+      iphone: 'iphone.jpg',
+      ipad: 'ipad.jpg',
+      macbook: 'macbook.jpg'
     };
 
     buttons.forEach(btn => {
