@@ -10,17 +10,18 @@ body {
   color: #f5e6ea;
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .site-header {
-  padding: 1.25rem 1rem 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem);
   text-align: center;
   background: #120309;
   border-bottom: 1px solid #3d1524;
 }
 
 .site-header h1 {
-  font-size: 1.5rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
@@ -29,7 +30,7 @@ body {
 
 .subtitle {
   margin-top: 0.4rem;
-  font-size: 0.85rem;
+  font-size: clamp(0.75rem, 1.5vw, 0.95rem);
   color: #c9a0ad;
 }
 
@@ -71,8 +72,8 @@ body {
 }
 
 main {
-  padding: 1.5rem 0.75rem 3rem;
-  max-width: 1280px;
+  width: min(100%, 96rem);
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 2rem) 3rem;
   margin: 0 auto;
 }
 
@@ -83,7 +84,7 @@ main {
 .poster-stage {
   position: relative;
   isolation: isolate;
-  max-width: 100%;
+  width: min(100%, 78rem);
   margin: 0 auto;
   animation: poster-arrive 0.9s ease-out both;
 }
@@ -100,11 +101,11 @@ main {
 }
 
 .poster-frame {
+  width: 100%;
   background: #0d0206;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -122,14 +123,14 @@ main {
 .hint {
   margin-top: 0.85rem;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: clamp(0.72rem, 1.2vw, 0.85rem);
   color: #9a6b7a;
 }
 
 .site-footer {
-  padding: 1.5rem 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
   text-align: center;
-  font-size: 0.78rem;
+  font-size: clamp(0.7rem, 1.2vw, 0.82rem);
   color: #8a5a68;
   border-top: 1px solid #2a0c16;
 }
@@ -144,30 +145,18 @@ main {
 }
 
 @media (min-width: 600px) {
-  .site-header h1 {
-    font-size: 1.75rem;
-  }
-  .subtitle {
-    font-size: 0.95rem;
-  }
   .device-nav button {
     font-size: 0.85rem;
     padding: 0.5rem 1.1rem;
   }
-  main {
-    padding: 2rem 1.5rem 4rem;
-  }
 }
 
-@media (min-width: 1024px) {
-  .site-header {
-    padding: 1.75rem 2rem 2rem;
+@media (max-width: 360px) {
+  .device-nav {
+    gap: 0.35rem;
   }
-  .site-header h1 {
-    font-size: 2rem;
-  }
-  .poster-frame {
-    max-width: 900px;
+  .device-nav button {
+    padding: 0.4rem 0.7rem;
   }
 }
 
