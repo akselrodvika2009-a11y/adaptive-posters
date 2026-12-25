@@ -76,7 +76,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  animation: poster-drift 1.3s ease-in-out infinite alternate;
+  animation: poster-drift 1.8s ease-in-out infinite;
   transform-origin: center;
 }
 
@@ -105,13 +105,17 @@ main {
 }
 
 @keyframes poster-drift {
-  from {
-    transform: scale(1);
+  0%, 100% {
+    transform: translate3d(-0.45%, 0.25%, 0) scale(1.025) rotate(-0.25deg);
     filter: brightness(1);
   }
-  to {
-    transform: scale(1.012);
-    filter: brightness(1.07);
+  50% {
+    transform: translate3d(0.45%, -0.25%, 0) scale(1.04) rotate(0.25deg);
+    filter: brightness(1.08);
+  }
+  75% {
+    transform: translate3d(-0.2%, -0.1%, 0) scale(1.015) rotate(-0.12deg);
+    filter: brightness(1.03);
   }
 }
 
