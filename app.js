@@ -2,10 +2,6 @@ const buttons = document.querySelectorAll('.device-nav button');
 const picture = document.getElementById('poster-picture');
 const posterImage = document.getElementById('poster-img');
 const posterFrame = document.getElementById('poster-frame');
-const noteFiles = Array.from({ length: 15 }, (_, index) => {
-  return `posters/motion/note-${String(index + 1).padStart(2, '0')}.svg`;
-});
-let manuallySelected = false;
 
 const getDeviceForWidth = () => {
   if (window.matchMedia('(max-width: 480px)').matches) {
@@ -26,36 +22,39 @@ const updateSelectedButton = device => {
   posterFrame.dataset.device = device;
 };
 
-document.querySelectorAll('.note-rotation').forEach((orbit, orbitIndex) => {
-  for (let noteIndex = 0; noteIndex < 5; noteIndex += 1) {
-    const note = document.createElement('img');
-    note.src = noteFiles[orbitIndex * 5 + noteIndex];
-    note.alt = '';
-    note.draggable = false;
-    note.style.setProperty('--note-angle', `${noteIndex * 72}deg`);
-    orbit.appendChild(note);
+const updatePoster = (device, animate = false) => {
+  updateSelectedButton(device);
+
+  const imageSource = `posters/${device}.png`;
+  if (posterImage.getAttribute('src') === imageSource) {
+    return;
   }
-});
 
-updateSelectedButton(getDeviceForWidth());
+  if (animate) {
+    posterImage.classList.remove('poster-enter');
+    void posterImage.offsetWidth;
+  }
 
+  const selectedButton = Array.from(buttons).find(button => button.dataset.device === device);
+  posterImage.src = imageSource;
+  posterImage.alt = `Постер Синхронизация для ${selectedButton.textContent}`;
+
+  if (animate) {
+    posterImage.classList.add('poster-enter');
+  }
+};
+
+picture.querySelectorAll('source').forEach(source => source.remove());
+updatePoster(getDeviceForWidth());
+
+let resizeFrame = 0;
 window.addEventListener('resize', () => {
-  if (!manuallySelected) {
-    updateSelectedButton(getDeviceForWidth());
-  }
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => updatePoster(getDeviceForWidth(), true));
 });
 
 buttons.forEach(button => {
   button.addEventListener('click', () => {
-    const device = button.dataset.device;
-    manuallySelected = true;
-
-    picture.querySelectorAll('source').forEach(source => source.remove());
-    updateSelectedButton(device);
-    posterImage.classList.remove('poster-enter');
-    void posterImage.offsetWidth;
-    posterImage.src = `posters/${device}.png`;
-    posterImage.alt = `Постер Синхронизация для ${button.textContent}`;
-    posterImage.classList.add('poster-enter');
+    updatePoster(button.dataset.device, true);
   });
 });
