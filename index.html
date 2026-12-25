@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Синхронизация - Адаптивные постеры</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,12 +21,32 @@
   <main>
     <section class="poster-section" id="adaptive-poster">
       <div class="poster-stage">
-        <div class="poster-frame">
+        <div class="poster-frame" id="poster-frame" data-device="macbook">
           <picture id="poster-picture">
             <source media="(max-width: 480px)" srcset="posters/iphone.png" type="image/png">
             <source media="(max-width: 1199px)" srcset="posters/ipad.png" type="image/png">
             <img src="posters/macbook.png" alt="Постер Синхронизация - адаптивная версия" id="poster-img" width="1470" height="4184">
           </picture>
+          <div class="poster-animations" aria-hidden="true">
+            <div class="note-orbit note-orbit-left">
+              <div class="note-rotation"></div>
+            </div>
+            <div class="note-orbit note-orbit-right">
+              <div class="note-rotation"></div>
+            </div>
+            <div class="note-orbit note-orbit-bottom">
+              <div class="note-rotation"></div>
+            </div>
+            <div class="hanger-row">
+              <img src="posters/motion/hanger.png" alt="">
+              <img src="posters/motion/hanger.png" alt="">
+              <img src="posters/motion/hanger.png" alt="">
+            </div>
+            <div class="heart-pair">
+              <img class="heart-left" src="posters/motion/heart-glow.png" alt="">
+              <img class="heart-right" src="posters/motion/heart-glow.png" alt="">
+            </div>
+          </div>
         </div>
       </div>
       <p class="hint">Выберите версию постера для устройства</p>
@@ -36,59 +57,5 @@
     <p>Адаптация под MacBook Air 13.6, iPad Air 13, iPhone 16 Pro</p>
     <p><a href="https://github.com/akselrodvika2009-a11y/adaptive-posters">Код на GitHub</a></p>
   </footer>
-
-  <script>
-    const buttons = document.querySelectorAll('.device-nav button');
-    const picture = document.getElementById('poster-picture');
-    const img = document.getElementById('poster-img');
-    let manuallySelected = false;
-
-    const sources = {
-      iphone: 'posters/iphone.png',
-      ipad: 'posters/ipad.png',
-      macbook: 'posters/macbook.png'
-    };
-
-    const getDeviceForWidth = () => {
-      if (window.matchMedia('(max-width: 480px)').matches) {
-        return 'iphone';
-      }
-      if (window.matchMedia('(max-width: 1199px)').matches) {
-        return 'ipad';
-      }
-      return 'macbook';
-    };
-
-    const updateSelectedButton = device => {
-      buttons.forEach(button => {
-        const selected = button.dataset.device === device;
-        button.classList.toggle('active', selected);
-        button.setAttribute('aria-pressed', String(selected));
-      });
-    };
-
-    updateSelectedButton(getDeviceForWidth());
-
-    window.addEventListener('resize', () => {
-      if (!manuallySelected) {
-        updateSelectedButton(getDeviceForWidth());
-      }
-    });
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const device = btn.dataset.device;
-        manuallySelected = true;
-
-        picture.querySelectorAll('source').forEach(source => source.remove());
-        updateSelectedButton(device);
-        img.classList.remove('poster-enter');
-        void img.offsetWidth;
-        img.src = sources[device];
-        img.classList.add('poster-enter');
-        img.alt = `Постер Синхронизация для ${btn.textContent}`;
-      });
-    });
-  </script>
 </body>
 </html>
