@@ -11,34 +11,24 @@
     <h1>Синхронизация</h1>
     <p class="subtitle">Адаптивные веб-постеры · Живой концерт · 25 октября · Москва</p>
     <nav class="device-nav" aria-label="Выбор устройства">
-      <button type="button" data-device="auto" class="active">Авто</button>
-      <button type="button" data-device="iphone">iPhone</button>
-      <button type="button" data-device="ipad">iPad</button>
-      <button type="button" data-device="macbook">MacBook</button>
+      <button type="button" data-device="macbook" aria-pressed="false">MacBook</button>
+      <button type="button" data-device="ipad" aria-pressed="false">iPad</button>
+      <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
     </nav>
   </header>
 
   <main>
     <section class="poster-section" id="adaptive-poster">
-      <div class="poster-frame">
-        <picture id="poster-picture">
-          <source media="(max-width: 480px)" srcset="posters/iphone.png" type="image/png">
-          <source media="(max-width: 1024px)" srcset="posters/ipad.png" type="image/png">
-          <img src="posters/macbook.png" alt="Постер Синхронизация - адаптивная версия" id="poster-img" width="1470" height="4184">
-        </picture>
+      <div class="poster-stage">
+        <div class="poster-frame">
+          <picture id="poster-picture">
+            <source media="(max-width: 480px)" srcset="posters/iphone.png" type="image/png">
+            <source media="(max-width: 1199px)" srcset="posters/ipad.png" type="image/png">
+            <img src="posters/macbook.png" alt="Постер Синхронизация - адаптивная версия" id="poster-img" width="1470" height="4184">
+          </picture>
+        </div>
       </div>
-      <p class="hint">Постер автоматически подстраивается под ширину экрана. Можно переключить вручную кнопками выше.</p>
-    </section>
-
-    <section class="info-section">
-      <h2>О проекте</h2>
-      <p>Три версии одного постера, оптимизированные под разные устройства:</p>
-      <ul>
-        <li><strong>iPhone 16 Pro</strong> - 402 px</li>
-        <li><strong>iPad Air 13″</strong> - 1104 px</li>
-        <li><strong>MacBook Air 13.6″</strong> - 1470 px</li>
-      </ul>
-      <p>Дизайн: тёмно-бордовая палитра, винил, музыкальные орбиты, сердечный ритм и гардеробные вешалки - метафора «оставить лишнее и войти в общий ритм».</p>
+      <p class="hint">Выберите версию постера для устройства</p>
     </section>
   </main>
 
@@ -51,6 +41,7 @@
     const buttons = document.querySelectorAll('.device-nav button');
     const picture = document.getElementById('poster-picture');
     const img = document.getElementById('poster-img');
+    let manuallySelected = false;
 
     const sources = {
       iphone: 'posters/iphone.png',
@@ -58,31 +49,44 @@
       macbook: 'posters/macbook.png'
     };
 
+    const getDeviceForWidth = () => {
+      if (window.matchMedia('(max-width: 480px)').matches) {
+        return 'iphone';
+      }
+      if (window.matchMedia('(max-width: 1199px)').matches) {
+        return 'ipad';
+      }
+      return 'macbook';
+    };
+
+    const updateSelectedButton = device => {
+      buttons.forEach(button => {
+        const selected = button.dataset.device === device;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    };
+
+    updateSelectedButton(getDeviceForWidth());
+
+    window.addEventListener('resize', () => {
+      if (!manuallySelected) {
+        updateSelectedButton(getDeviceForWidth());
+      }
+    });
+
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         const device = btn.dataset.device;
+        manuallySelected = true;
 
-        while (picture.querySelector('source')) {
-          picture.querySelector('source').remove();
-        }
-
-        if (device === 'auto') {
-          const s1 = document.createElement('source');
-          s1.media = '(max-width: 480px)';
-          s1.srcset = sources.iphone;
-          s1.type = 'image/png';
-          const s2 = document.createElement('source');
-          s2.media = '(max-width: 1024px)';
-          s2.srcset = sources.ipad;
-          s2.type = 'image/png';
-          picture.insertBefore(s2, img);
-          picture.insertBefore(s1, s2);
-          img.src = sources.macbook;
-        } else {
-          img.src = sources[device];
-        }
+        picture.querySelectorAll('source').forEach(source => source.remove());
+        updateSelectedButton(device);
+        img.classList.remove('poster-enter');
+        void img.offsetWidth;
+        img.src = sources[device];
+        img.classList.add('poster-enter');
+        img.alt = `Постер Синхронизация для ${btn.textContent}`;
       });
     });
   </script>

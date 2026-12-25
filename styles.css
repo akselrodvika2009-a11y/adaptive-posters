@@ -50,18 +50,24 @@ body {
   border-radius: 999px;
   font-size: 0.8rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .device-nav button:hover {
   background: #2a0c16;
   border-color: #a04d68;
+  transform: translateY(-2px);
 }
 
 .device-nav button.active {
   background: #6b2e42;
   border-color: #c46b8a;
   color: #fff;
+}
+
+.device-nav button:focus-visible {
+  outline: 2px solid #f8d0dc;
+  outline-offset: 3px;
 }
 
 main {
@@ -72,6 +78,25 @@ main {
 
 .poster-section {
   margin-bottom: 2.5rem;
+}
+
+.poster-stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  margin: 0 auto;
+  animation: poster-arrive 0.9s ease-out both;
+}
+
+.poster-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(196, 74, 119, 0.34), rgba(90, 22, 52, 0.12) 48%, transparent 72%);
+  filter: blur(42px);
+  animation: sync-glow 5s ease-in-out infinite;
 }
 
 .poster-frame {
@@ -90,42 +115,15 @@ main {
   height: auto;
 }
 
+.poster-frame img.poster-enter {
+  animation: poster-change 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
 .hint {
   margin-top: 0.85rem;
   text-align: center;
   font-size: 0.78rem;
   color: #9a6b7a;
-}
-
-.info-section {
-  background: #16040a;
-  border: 1px solid #3d1524;
-  border-radius: 10px;
-  padding: 1.5rem 1.25rem;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.info-section h2 {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
-  color: #f8d0dc;
-}
-
-.info-section p {
-  margin-bottom: 0.75rem;
-  font-size: 0.92rem;
-  color: #e0c4cc;
-}
-
-.info-section ul {
-  margin: 0.75rem 0 1rem 1.25rem;
-  font-size: 0.9rem;
-  color: #d4b0bc;
-}
-
-.info-section li {
-  margin-bottom: 0.35rem;
 }
 
 .site-footer {
@@ -159,9 +157,6 @@ main {
   main {
     padding: 2rem 1.5rem 4rem;
   }
-  .info-section {
-    padding: 1.75rem 1.75rem;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -173,5 +168,49 @@ main {
   }
   .poster-frame {
     max-width: 900px;
+  }
+}
+
+@keyframes poster-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes poster-change {
+  from {
+    opacity: 0.55;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sync-glow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
