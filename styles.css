@@ -34,43 +34,6 @@ body {
   color: #c9a0ad;
 }
 
-.device-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-}
-
-.device-nav button {
-  appearance: none;
-  background: transparent;
-  border: 1px solid #6b2e42;
-  color: #f5e6ea;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.device-nav button:hover {
-  background: #2a0c16;
-  border-color: #a04d68;
-  transform: translateY(-2px);
-}
-
-.device-nav button.active {
-  background: #6b2e42;
-  border-color: #c46b8a;
-  color: #fff;
-}
-
-.device-nav button:focus-visible {
-  outline: 2px solid #f8d0dc;
-  outline-offset: 3px;
-}
-
 main {
   width: min(100%, 96rem);
   padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 2rem) 3rem;
@@ -96,7 +59,7 @@ main {
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(196, 74, 119, 0.34), rgba(90, 22, 52, 0.12) 48%, transparent 72%);
   filter: blur(42px);
-  animation: sync-glow 2.8s ease-in-out infinite;
+  animation: sync-glow 2.6s ease-in-out infinite;
 }
 
 .poster-frame {
@@ -109,114 +72,12 @@ main {
   margin: 0 auto;
 }
 
-.poster-frame picture,
-.poster-frame picture > img {
+.poster-frame > img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.poster-frame img.poster-enter {
-  animation: poster-change 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.poster-animations {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-  container-type: inline-size;
-}
-
-.motion-sparks {
-  position: absolute;
-  inset: 0;
-}
-
-.motion-sparks span {
-  position: absolute;
-  left: var(--spark-x);
-  top: var(--spark-y);
-  width: clamp(4px, 0.65cqw, 12px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ffd7e5;
-  box-shadow: 0 0 0.45cqw 0.12cqw rgba(255, 164, 196, 0.75);
-  opacity: 0;
-  animation: spark-flight var(--spark-duration) ease-in-out var(--spark-delay) infinite;
-}
-
-.motion-sparks span:nth-child(1) {
-  --spark-x: 9%;
-  --spark-y: 17%;
-  --spark-duration: 2.4s;
-  --spark-delay: -1.2s;
-  --spark-drift-x: 8cqw;
-  --spark-drift-y: 3cqw;
-}
-
-.motion-sparks span:nth-child(2) {
-  --spark-x: 79%;
-  --spark-y: 15%;
-  --spark-duration: 2.8s;
-  --spark-delay: -2s;
-  --spark-drift-x: -7cqw;
-  --spark-drift-y: 5cqw;
-}
-
-.motion-sparks span:nth-child(3) {
-  --spark-x: 22%;
-  --spark-y: 43%;
-  --spark-duration: 2.2s;
-  --spark-delay: -0.7s;
-  --spark-drift-x: 11cqw;
-  --spark-drift-y: -3cqw;
-}
-
-.motion-sparks span:nth-child(4) {
-  --spark-x: 72%;
-  --spark-y: 46%;
-  --spark-duration: 3s;
-  --spark-delay: -1.8s;
-  --spark-drift-x: -10cqw;
-  --spark-drift-y: 2cqw;
-}
-
-.motion-sparks span:nth-child(5) {
-  --spark-x: 15%;
-  --spark-y: 67%;
-  --spark-duration: 2.6s;
-  --spark-delay: -2.3s;
-  --spark-drift-x: 9cqw;
-  --spark-drift-y: -4cqw;
-}
-
-.motion-sparks span:nth-child(6) {
-  --spark-x: 84%;
-  --spark-y: 70%;
-  --spark-duration: 2.3s;
-  --spark-delay: -0.9s;
-  --spark-drift-x: -8cqw;
-  --spark-drift-y: -3cqw;
-}
-
-.motion-sparks span:nth-child(7) {
-  --spark-x: 37%;
-  --spark-y: 82%;
-  --spark-duration: 2.9s;
-  --spark-delay: -1.5s;
-  --spark-drift-x: 10cqw;
-  --spark-drift-y: -5cqw;
-}
-
-.motion-sparks span:nth-child(8) {
-  --spark-x: 64%;
-  --spark-y: 91%;
-  --spark-duration: 2.5s;
-  --spark-delay: -2.1s;
-  --spark-drift-x: -9cqw;
-  --spark-drift-y: -4cqw;
+  animation: poster-drift 1.3s ease-in-out infinite alternate;
+  transform-origin: center;
 }
 
 .hint {
@@ -243,30 +104,14 @@ main {
   text-decoration: underline;
 }
 
-@media (min-width: 600px) {
-  .device-nav button {
-    font-size: 0.85rem;
-    padding: 0.5rem 1.1rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .device-nav {
-    gap: 0.35rem;
-  }
-  .device-nav button {
-    padding: 0.4rem 0.7rem;
-  }
-}
-
-@keyframes poster-change {
+@keyframes poster-drift {
   from {
-    opacity: 0.55;
-    transform: scale(0.985);
+    transform: scale(1);
+    filter: brightness(1);
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: scale(1.012);
+    filter: brightness(1.07);
   }
 }
 
@@ -278,20 +123,6 @@ main {
   50% {
     opacity: 1;
     transform: scale(1.06);
-  }
-}
-
-@keyframes spark-flight {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.35);
-  }
-  18%, 72% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--spark-drift-x), var(--spark-drift-y)) scale(1.5);
   }
 }
 

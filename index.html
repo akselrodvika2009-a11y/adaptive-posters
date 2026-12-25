@@ -4,49 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Синхронизация - Адаптивные постеры</title>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="app.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
     <h1>Синхронизация</h1>
     <p class="subtitle">Адаптивные веб-постеры · Живой концерт · 25 октября · Москва</p>
-    <nav class="device-nav" aria-label="Выбор устройства">
-      <button type="button" data-device="macbook" aria-pressed="false">MacBook</button>
-      <button type="button" data-device="ipad" aria-pressed="false">iPad</button>
-      <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
-    </nav>
   </header>
 
   <main>
     <section class="poster-section" id="adaptive-poster">
       <div class="poster-stage">
-        <div class="poster-frame" id="poster-frame" data-device="macbook">
-          <picture id="poster-picture">
-            <source media="(max-width: 480px)" srcset="posters/iphone.png" type="image/png">
-            <source media="(max-width: 1199px)" srcset="posters/ipad.png" type="image/png">
-            <img src="posters/macbook.png" alt="Постер Синхронизация - адаптивная версия" id="poster-img" width="1470" height="4184">
-          </picture>
-          <div class="poster-animations" aria-hidden="true">
-            <div class="motion-sparks">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
+        <div class="poster-frame">
+          <img src="posters/macbook.png" alt="Постер концерта «Синхронизация»" width="1470" height="4184">
         </div>
       </div>
-      <p class="hint">Постер плавно масштабируется при изменении ширины окна. Кнопки переключают версии для устройств.</p>
+      <p class="hint">Единый постер плавно подстраивается под ширину окна.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Адаптация под MacBook Air 13.6, iPad Air 13, iPhone 16 Pro</p>
+    <p>Постер адаптируется к размеру экрана</p>
     <p><a href="https://github.com/akselrodvika2009-a11y/adaptive-posters">Код на GitHub</a></p>
   </footer>
 </body>
