@@ -56,7 +56,6 @@ img {
 .poster {
   position: relative;
   width: 100%;
-  max-width: 1470px;
   height: auto;
   margin: 0 auto;
   aspect-ratio: 1470 / 4184;
@@ -517,221 +516,114 @@ img {
   }
 }
 
-/* ===================== МОБИЛЬНАЯ ВЕРСИЯ (как у большинства) ===================== */
 @media (max-width: 720px) {
 
   .poster {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     aspect-ratio: auto;
-    max-width: 100%;
-    height: auto;
-    overflow: visible;
-    padding-bottom: 2rem;
   }
 
-  /* Секции переводим в нормальный поток */
-  .hero-visual,
+  .poster > * { flex-shrink: 0; }
+
   .orbits-layer,
   .middle-layer,
-  .hearts-layer,
-  .poster-footer {
-    position: relative !important;
-    inset: auto !important;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 1.25rem 1rem;
+  .hearts-layer {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1470 / 4184;
   }
 
   .hero-visual {
-    padding-top: 1rem;
-    padding-bottom: 0;
-  }
-
-  .hero-visual > img {
-    width: 100%;
-    height: auto;
-    max-height: 180px;
-    object-fit: contain;
-  }
-
-  /* Заголовок */
-  .poster-title {
-    position: relative !important;
-    left: auto;
-    top: auto;
-    transform: none;
-    font-size: clamp(28px, 11vw, 48px);
-    margin: 1rem 0 1.25rem;
-    white-space: normal;
-    line-height: 1.05;
-    padding: 0 0.5rem;
-  }
-
-  /* Орбиты */
-  .orbits-layer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    min-height: 0;
-    padding-top: 0.5rem;
-    padding-bottom: 1rem;
-  }
-
-  .orbit-group {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    width: min(72vw, 260px);
-    aspect-ratio: 1;
-    margin: 0 auto;
-  }
-
-  .orbit-group .layer,
-  .orbit-group .cross-line,
-  .orbit-group .orbit-dot,
-  .clef-orbit {
-    /* остаются внутри своего orbit-group */
-  }
-
-  .curved-label {
-    position: relative !important;
-    left: auto;
-    top: auto !important;
-    transform: none;
-    width: 92% !important;
-    max-width: 340px;
-    margin: 0.25rem auto;
-  }
-
-  .curved-label-top,
-  .curved-label-bottom {
-    top: auto;
-  }
-
-  .curved-text {
-    font-size: 14px;
-  }
-
-  /* Средний слой */
-  .middle-layer {
-    padding-top: 0.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .grid-lines {
-    display: none;
-  }
-
-  .connector-right,
-  .connector-left,
-  .heartbeat-mid {
-    display: none;
-  }
-
-  .mid-caption-row {
-    position: relative !important;
-    left: auto;
-    top: auto;
-    transform: none;
-    flex-direction: column;
-    gap: 0.55rem;
-    white-space: normal;
-    font-size: clamp(14px, 4.2vw, 17px);
-    text-align: center;
-    margin: 1.25rem 0;
-    padding: 0 0.75rem;
-  }
-
-  .clover-mid {
-    width: 26px;
-  }
-
-  .hanger {
-    display: none;
-  }
-
-  /* Сердца и заголовки */
-  .hearts-layer {
-    text-align: center;
-    padding-top: 0.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .headline {
-    position: relative !important;
-    left: auto;
-    top: auto !important;
-    transform: none;
-    font-size: clamp(16px, 5.2vw, 24px);
-    white-space: normal;
-    margin: 0.35rem 0;
-    padding: 0 0.5rem;
-  }
-
-  .headline-top,
-  .headline-sub {
-    top: auto;
-  }
-
-  .heart-wrap {
-    position: relative !important;
-    inset: auto !important;
-    display: inline-block;
-    width: 38%;
-    max-width: 140px;
-    margin: 0.75rem 0.4rem;
-    vertical-align: middle;
-  }
-
-  .heart-wrap .bleed {
+    order: 1;
     position: relative;
+    inset: auto;
     width: 100%;
-    height: auto;
-    top: auto;
-    left: auto;
+    aspect-ratio: 1483 / 737;
   }
 
-  .heartbeat-bottom {
-    display: none;
+  .poster-title {
+    top: 18vw;
+    font-size: 11cqw;
   }
 
-  /* Футер */
   .poster-footer {
-    padding-top: 0.5rem;
-    padding-bottom: 2rem;
+    order: 6;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 6vw 4vw 8vw;
+    font-family: "Oldtimer", sans-serif;
+  }
+
+  .event-meta-row,
+  .bottom-bar {
+    position: static;
+    transform: none;
   }
 
   .event-meta-row {
-    position: relative !important;
-    left: auto;
-    top: auto;
-    transform: none;
-    flex-direction: column;
-    gap: 0.45rem;
-    white-space: normal;
-    font-size: clamp(13px, 3.9vw, 16px);
-    margin-bottom: 1.25rem;
-    padding: 0 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+    text-align: center;
+    font-size: 5cqw;
   }
 
-  .clover-sm {
-    width: 18px;
-  }
+  .clover-sm { display: none; }
 
   .bottom-bar {
-    position: relative !important;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    flex-direction: column;
-    gap: 0.35rem;
-    font-size: clamp(12px, 3.6vw, 15px);
-    text-align: center;
-    padding: 0 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4vw;
+    margin-top: 5vw;
+    font-size: 3.6cqw;
   }
 
-  .page {
-    padding-bottom: 1.5rem;
+  .orbits-layer {
+    order: 3;
+    width: 179.3%;    margin: -84% 0 -181% -39.3%;
   }
+
+  .orbit-group {
+    position: absolute;
+    inset: 0;
+  }
+
+  .orbit-group:nth-child(1) { transform: translate(29.93%, 0); }
+  .orbit-group:nth-child(2) { transform: translate(0, 5.52%); }
+  .orbit-group:nth-child(3) { transform: translate(-29.93%, 29.64%); }
+
+  .orbits-layer > .layer,
+  .orbits-layer > .rotated-asset { display: none; }
+
+  .curved-label-top    { top: 16.7%; width: 45%; }
+  .curved-label-bottom { top: 18.6%; width: 43%; }
+  .curved-text { font-size: 34px; }
+
+  .middle-layer {
+    order: 4;
+    width: 124.6%;    margin: -141% 0 -111% -14.4%;
+  }
+
+  .mid-caption-row {
+    left: 51.7%;
+    top: 46.2%;
+    flex-direction: column;
+    gap: 2vw;
+    font-size: 4.6cqw;
+  }
+
+  .clover-mid { width: 4cqw; }
+
+  .connector-right,
+  .connector-left { display: none; }
+
+  .hearts-layer {
+    order: 5;
+    width: 183.8%;    margin: -385% 0 -13% -41.3%;
+  }
+
+  .headline { font-size: 5.6cqw; }
 }
