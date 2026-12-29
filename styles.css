@@ -516,3 +516,222 @@ img {
     animation: none !important;
   }
 }
+
+/* ===================== МОБИЛЬНАЯ ВЕРСИЯ (как у большинства) ===================== */
+@media (max-width: 720px) {
+
+  .poster {
+    aspect-ratio: auto;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 2rem;
+  }
+
+  /* Секции переводим в нормальный поток */
+  .hero-visual,
+  .orbits-layer,
+  .middle-layer,
+  .hearts-layer,
+  .poster-footer {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 1.25rem 1rem;
+  }
+
+  .hero-visual {
+    padding-top: 1rem;
+    padding-bottom: 0;
+  }
+
+  .hero-visual > img {
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+  }
+
+  /* Заголовок */
+  .poster-title {
+    position: relative !important;
+    left: auto;
+    top: auto;
+    transform: none;
+    font-size: clamp(28px, 11vw, 48px);
+    margin: 1rem 0 1.25rem;
+    white-space: normal;
+    line-height: 1.05;
+    padding: 0 0.5rem;
+  }
+
+  /* Орбиты */
+  .orbits-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .orbit-group {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: min(72vw, 260px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+
+  .orbit-group .layer,
+  .orbit-group .cross-line,
+  .orbit-group .orbit-dot,
+  .clef-orbit {
+    /* остаются внутри своего orbit-group */
+  }
+
+  .curved-label {
+    position: relative !important;
+    left: auto;
+    top: auto !important;
+    transform: none;
+    width: 92% !important;
+    max-width: 340px;
+    margin: 0.25rem auto;
+  }
+
+  .curved-label-top,
+  .curved-label-bottom {
+    top: auto;
+  }
+
+  .curved-text {
+    font-size: 14px;
+  }
+
+  /* Средний слой */
+  .middle-layer {
+    padding-top: 0.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .grid-lines {
+    display: none;
+  }
+
+  .connector-right,
+  .connector-left,
+  .heartbeat-mid {
+    display: none;
+  }
+
+  .mid-caption-row {
+    position: relative !important;
+    left: auto;
+    top: auto;
+    transform: none;
+    flex-direction: column;
+    gap: 0.55rem;
+    white-space: normal;
+    font-size: clamp(14px, 4.2vw, 17px);
+    text-align: center;
+    margin: 1.25rem 0;
+    padding: 0 0.75rem;
+  }
+
+  .clover-mid {
+    width: 26px;
+  }
+
+  .hanger {
+    display: none;
+  }
+
+  /* Сердца и заголовки */
+  .hearts-layer {
+    text-align: center;
+    padding-top: 0.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .headline {
+    position: relative !important;
+    left: auto;
+    top: auto !important;
+    transform: none;
+    font-size: clamp(16px, 5.2vw, 24px);
+    white-space: normal;
+    margin: 0.35rem 0;
+    padding: 0 0.5rem;
+  }
+
+  .headline-top,
+  .headline-sub {
+    top: auto;
+  }
+
+  .heart-wrap {
+    position: relative !important;
+    inset: auto !important;
+    display: inline-block;
+    width: 38%;
+    max-width: 140px;
+    margin: 0.75rem 0.4rem;
+    vertical-align: middle;
+  }
+
+  .heart-wrap .bleed {
+    position: relative;
+    width: 100%;
+    height: auto;
+    top: auto;
+    left: auto;
+  }
+
+  .heartbeat-bottom {
+    display: none;
+  }
+
+  /* Футер */
+  .poster-footer {
+    padding-top: 0.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .event-meta-row {
+    position: relative !important;
+    left: auto;
+    top: auto;
+    transform: none;
+    flex-direction: column;
+    gap: 0.45rem;
+    white-space: normal;
+    font-size: clamp(13px, 3.9vw, 16px);
+    margin-bottom: 1.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .clover-sm {
+    width: 18px;
+  }
+
+  .bottom-bar {
+    position: relative !important;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: clamp(12px, 3.6vw, 15px);
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  .page {
+    padding-bottom: 1.5rem;
+  }
+}
