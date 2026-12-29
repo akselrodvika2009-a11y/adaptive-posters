@@ -164,6 +164,18 @@ img {
   max-width: none;
 }
 
+.orbit-circle-outer {
+  width: 36.633%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-circle-mid {
+  width: 28.912%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
 .cross-line {
   position: absolute;
   line-height: 0;
@@ -392,6 +404,9 @@ img {
 }
 
 .orbit-dashed {
+  width: 18.231%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
   animation: orbit-spin 42s linear infinite;
 }
 
@@ -402,8 +417,10 @@ img {
 
 .clef-orbit {
   position: absolute;
+  width: 29.305%;
   aspect-ratio: 1 / 1;
   transform-origin: 50% 50%;
+  transform: translate(-50%, -50%);
   pointer-events: none;
   will-change: transform;
 }
@@ -421,25 +438,38 @@ img {
 }
 
 .clef {
+  width: 16.48%;
+  height: 46.91%;
   transform-origin: 50% 50%;
+  transform: translate(-50%, -50%);
   will-change: transform;
 }
 
 .clef-orbit-1 .clef {
-  animation: orbit-spin 20s linear infinite reverse;
+  animation: clef-upright-ccw 20s linear infinite;
 }
 
 .clef-orbit-2 .clef {
-  animation: orbit-spin 24s linear infinite;
+  animation: clef-upright-cw 24s linear infinite;
 }
 
 .clef-orbit-3 .clef {
-  animation: orbit-spin 22s linear infinite reverse;
+  animation: clef-upright-ccw 22s linear infinite;
 }
 
 @keyframes orbit-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes clef-upright-ccw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes clef-upright-cw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 @keyframes hanger-sway {
